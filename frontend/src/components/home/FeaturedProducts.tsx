@@ -3,14 +3,16 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import ProductCard, { Product } from "./ProductCard";
+import { CATALOG_ERROR, CatalogStatus } from "@/lib/useCatalog";
 import Leaf from "./Leaf";
 import BerryBlob from "./BerryBlob";
 
 interface FeaturedProductsProps {
   products: Product[];
+  status: CatalogStatus;
 }
 
-export default function FeaturedProducts({ products }: FeaturedProductsProps) {
+export default function FeaturedProducts({ products, status }: FeaturedProductsProps) {
   const featured = products.slice(0, 3);
 
   return (
@@ -31,7 +33,13 @@ export default function FeaturedProducts({ products }: FeaturedProductsProps) {
       </div>
 
       {featured.length === 0 ? (
-        <p className="mt-12 text-center text-[#666666]">Loading our delicious menu...</p>
+        <p className="mt-12 text-center text-[#666666]">
+          {status === "loading"
+            ? "Loading our delicious menu..."
+            : status === "error"
+              ? CATALOG_ERROR
+              : "Our menu is being updated. Please check back soon!"}
+        </p>
       ) : (
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {featured.map((prod, index) => (

@@ -1,9 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&family=Amita:wght@400;700&display=swap');
-
 :root {
-  --font-logo: 'Amita', cursive;
-  --font-heading: 'Playfair Display', serif;
-  --font-body: 'Outfit', sans-serif;
+  --font-logo: var(--font-amita), cursive;
+  --font-heading: var(--font-playfair), serif;
+  --font-body: var(--font-outfit), sans-serif;
 
   --bg-main: #f4eafa;
   --bg-container: #ffffff;

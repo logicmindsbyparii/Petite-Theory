@@ -1,8 +1,12 @@
-"use client";
-
+import type { Metadata } from "next";
 import { MessageCircle, Mail, Camera, MapPin } from "lucide-react";
 import Footer from "@/components/shared/Footer";
 import PageHeader from "@/components/shared/PageHeader";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Order or visit Petite थियोरी in Vesu, Surat. WhatsApp, email and Instagram.",
+};
 
 const contactMethods = [
   { icon: MessageCircle, label: "WhatsApp", value: "+91 88668 36861", href: "https://wa.me/918866836861" },

@@ -1,25 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Footer from "@/components/shared/Footer";
 import PageHeader from "@/components/shared/PageHeader";
 import ProductGridSection from "@/components/home/ProductGridSection";
 import { Product } from "@/components/home/ProductCard";
+import { useCatalog } from "@/lib/useCatalog";
 
 export default function ShopPage() {
-  const [products, setProducts] = useState<Product[]>([]);
-
-  useEffect(() => {
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
-    fetch(`${apiUrl}/products`)
-      .then(res => res.json())
-      .then(data => {
-        if (Array.isArray(data)) {
-          setProducts(data.sort((a: Product, b: Product) => (a.price || 0) - (b.price || 0)));
-        }
-      })
-      .catch(err => console.error("Error fetching products:", err));
-  }, []);
+  const { items: products, status } = useCatalog<Product>("products");
 
   return (
     <main className="min-h-screen overflow-hidden bg-surface text-[#1a1a1a]">
@@ -30,7 +18,7 @@ export default function ShopPage() {
       />
 
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
-        <ProductGridSection showHeading={false} products={products} />
+        <ProductGridSection showHeading={false} products={products} status={status} />
         <Footer />
       </div>
     </main>

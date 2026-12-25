@@ -15,7 +15,7 @@ export default function OverlapCard() {
         <div className={styles.cardTopRight}>
            <div className={`${styles.sliceImgContainer} glass-border`}>
               <Image 
-                src="/cakes/cake-2.png" 
+                src="/cakes/cake-2.webp" 
                 alt="Cake Slice" 
                 layout="fill" 
                 objectFit="cover" 

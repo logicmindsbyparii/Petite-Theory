@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Minus, Plus, Trash2, ShoppingBag } from "lucide-react";
 import Footer from "@/components/shared/Footer";
@@ -8,8 +8,19 @@ import PageHeader from "@/components/shared/PageHeader";
 import WhatsAppIcon from "@/components/shared/WhatsAppIcon";
 import { useCart } from "@/context/CartContext";
 
+function todayLocal() {
+  const now = new Date();
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}
+
+const noSubscription = () => () => {};
+
 export default function CheckoutPage() {
   const { cart, getCartTotal, removeFromCart, updateQuantity } = useCart();
+
+  // Empty while prerendering: the build day is not the visitor's today.
+  const today = useSyncExternalStore(noSubscription, todayLocal, () => "");
 
   const [formData, setFormData] = useState({
     name: "",
@@ -34,26 +45,30 @@ export default function CheckoutPage() {
       return;
     }
 
-    let message = `*NEW ORDER - Petite थियोरी*%0A%0A`;
-
-    message += `*CUSTOMER DETAILS*%0A`;
-    message += `Name: ${formData.name}%0A`;
-    message += `Phone: ${formData.phone}%0A`;
-    if (formData.email) message += `Email: ${formData.email}%0A`;
-    message += `Delivery Date: ${formData.deliveryDate}%0A`;
-    message += `Delivery Time: ${formData.deliveryTime}%0A`;
-    message += `Address: ${formData.address}%0A`;
-    if (formData.specialInstructions) message += `Notes: ${formData.specialInstructions}%0A`;
-
-    message += `%0A*ORDER SUMMARY*%0A`;
-    cart.forEach((item, index) => {
-      message += `${index + 1}. ${item.product.title} (x${item.quantity}) - ₹${item.product.price * item.quantity}%0A`;
-    });
-
-    message += `%0A*TOTAL: ₹${getCartTotal()}*%0A`;
+    const lines = [
+      "*NEW ORDER - Petite थियोरी*",
+      "",
+      "*CUSTOMER DETAILS*",
+      `Name: ${formData.name}`,
+      `Phone: ${formData.phone}`,
+      ...(formData.email ? [`Email: ${formData.email}`] : []),
+      `Delivery Date: ${formData.deliveryDate}`,
+      `Delivery Time: ${formData.deliveryTime}`,
+      `Address: ${formData.address}`,
+      ...(formData.specialInstructions ? [`Notes: ${formData.specialInstructions}`] : []),
+      "",
+      "*ORDER SUMMARY*",
+      ...cart.map(
+        (item, index) =>
+          `${index + 1}. ${item.product.title} (x${item.quantity}) - ₹${item.product.price * item.quantity}`
+      ),
+      "",
+      `*TOTAL: ₹${getCartTotal()}*`,
+    ];
 
     const phone = "918866836861";
-    window.open(`https://wa.me/${phone}?text=${message}`, "_blank");
+    // Encoding keeps characters such as # and & from cutting the order short.
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
   };
 
   const inputClass =
@@ -90,7 +105,7 @@ export default function CheckoutPage() {
                 {cart.map((item) => (
                   <div key={item.product._id} className="flex gap-4 rounded-2xl bg-[#faf0f2] p-3">
                     <img
-                      src={item.product.imageUrl || "/cakes/cake-6.png"}
+                      src={item.product.imageUrl || "/cakes/cake-6.webp"}
                       alt={item.product.title}
                       className="size-20 shrink-0 rounded-xl object-cover"
                     />
@@ -170,7 +185,7 @@ export default function CheckoutPage() {
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                   <label className={labelClass}>Delivery date *</label>
-                  <input required type="date" name="deliveryDate" value={formData.deliveryDate} onChange={handleChange} className={inputClass} />
+                  <input required type="date" min={today} name="deliveryDate" value={formData.deliveryDate} onChange={handleChange} className={inputClass} />
                 </div>
                 <div>
                   <label className={labelClass}>Delivery time *</label>

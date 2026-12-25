@@ -26,6 +26,8 @@ interface CartContextType {
   getCartCount: () => number;
 }
 
+const STORAGE_KEY = 'petiteTheoryCart';
+
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
@@ -34,7 +36,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   // Load cart from localStorage on mount
   useEffect(() => {
-    const savedCart = localStorage.getItem('bloomCakesCart');
+    const savedCart = localStorage.getItem(STORAGE_KEY);
     if (savedCart) {
       try {
         // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -49,7 +51,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   // Save cart to localStorage on change
   useEffect(() => {
     if (isMounted) {
-      localStorage.setItem('bloomCakesCart', JSON.stringify(cart));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
     }
   }, [cart, isMounted]);
 

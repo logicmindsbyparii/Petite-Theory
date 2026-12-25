@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Navbar from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
 import HeroSection from "@/components/home/HeroSection";
@@ -12,23 +11,11 @@ import DripDivider from "@/components/home/DripDivider";
 import MenuShowcase from "@/components/home/MenuShowcase";
 import PastelBackdrop from "@/components/festive/PastelBackdrop";
 import { Product } from "@/components/home/ProductCard";
+import { useCatalog } from "@/lib/useCatalog";
 import { FESTIVE } from "@/config/theme";
 
 export default function Home() {
-  const [products, setProducts] = useState<Product[]>([]);
-
-  useEffect(() => {
-    // Fetch products
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
-    fetch(`${apiUrl}/products`)
-      .then(res => res.json())
-      .then(data => {
-        if (Array.isArray(data)) {
-          setProducts(data.sort((a: Product, b: Product) => (a.price || 0) - (b.price || 0)));
-        }
-      })
-      .catch(err => console.error("Error fetching products:", err));
-  }, []);
+  const { items: products, status } = useCatalog<Product>("products");
 
   return (
     <main className="min-h-screen overflow-hidden bg-surface text-[#1a1a1a]">
@@ -46,7 +33,7 @@ export default function Home() {
 
         {FESTIVE && <DiwaliEdit />}
 
-        <FeaturedProducts products={products} />
+        <FeaturedProducts products={products} status={status} />
 
         <MenuShowcase />
 

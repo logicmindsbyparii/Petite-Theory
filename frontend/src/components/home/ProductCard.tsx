@@ -70,7 +70,7 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
     <article className="product-card group rounded-3xl bg-white p-3 shadow-[0_10px_40px_rgba(100,45,55,0.06)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_25px_60px_rgba(100,45,55,0.12)]">
       <div className={`relative aspect-[1.08/1] overflow-hidden rounded-[1.4rem] ${index % 2 === 0 ? 'bg-[#fbe3e6]' : 'bg-[#e2e4e4]'}`}>
         <img
-          src={product.imageUrl || "/cakes/cake-6.png"}
+          src={product.imageUrl || "/cakes/cake-6.webp"}
           alt={product.title}
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
         />

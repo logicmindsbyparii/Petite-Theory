@@ -2,12 +2,14 @@
 
 import { useMemo, useState } from "react";
 import HamperCard, { Hamper } from "./HamperCard";
+import { CATALOG_ERROR, CatalogStatus } from "@/lib/useCatalog";
 
 interface HamperGridSectionProps {
   title?: string;
   subtitle?: string;
   showHeading?: boolean;
   hampers: Hamper[];
+  status: CatalogStatus;
 }
 
 export default function HamperGridSection({
@@ -15,6 +17,7 @@ export default function HamperGridSection({
   subtitle = "Curated boxes for every occasion",
   showHeading = true,
   hampers,
+  status,
 }: HamperGridSectionProps) {
   const occasions = useMemo(() => {
     const unique = Array.from(new Set(hampers.map((h) => h.occasion || "General")));
@@ -57,7 +60,11 @@ export default function HamperGridSection({
       <div className="grid gap-5 md:grid-cols-3">
         {visibleHampers.length === 0 ? (
           <p className="col-span-full text-center text-[#666666]">
-            {hampers.length === 0 ? "No hampers available right now — check back soon!" : "No hampers in this category yet."}
+            {status === "loading"
+              ? "Loading our hampers..."
+              : status === "error"
+                ? CATALOG_ERROR
+                : "No hampers available right now — check back soon!"}
           </p>
         ) : visibleHampers.map((hamper) => (
           <HamperCard key={hamper._id} hamper={hamper} />

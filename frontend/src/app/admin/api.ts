@@ -1,9 +1,10 @@
 import axios from 'axios';
+import { API_URL } from '@/lib/api';
 
 export const TOKEN_KEY = 'petiteAdminToken';
 
 const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api',
+  baseURL: API_URL,
 });
 
 api.interceptors.request.use((config) => {

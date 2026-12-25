@@ -1,11 +1,15 @@
-"use client";
-
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Footer from "@/components/shared/Footer";
 import PageHeader from "@/components/shared/PageHeader";
 import FeatureStrip from "@/components/home/FeatureStrip";
+
+export const metadata: Metadata = {
+  title: "Our story",
+  description: "How Petite थियोरी bakes minimalist, handcrafted cakes in small batches in Surat.",
+};
 
 export default function AboutPage() {
   return (
@@ -20,7 +24,7 @@ export default function AboutPage() {
         <section className="grid gap-10 py-20 sm:py-28 lg:grid-cols-2 lg:items-center lg:gap-20">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] shadow-[0_25px_60px_rgba(109,17,48,0.14)]">
             <Image
-              src="/cakes/cake-3.png"
+              src="/cakes/cake-3.webp"
               alt="A Petite थियोरी celebration cake"
               fill
               sizes="(min-width: 1024px) 45vw, 100vw"

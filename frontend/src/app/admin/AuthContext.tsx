@@ -18,44 +18,30 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [username, setUsername] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    // Initialize token on mount to avoid hydration mismatch
-    const storedToken = localStorage.getItem(TOKEN_KEY);
-    if (storedToken) {
-      setToken(storedToken);
-    } else {
-      setIsLoading(false);
-    }
-  }, []);
-
+  // Verify a token stored by an earlier visit. A rejected one is removed by the api client.
   useEffect(() => {
     let cancelled = false;
 
-    async function verify() {
-      if (!token) {
-        setIsLoading(false);
-        return;
+    async function restoreSession() {
+      const storedToken = localStorage.getItem(TOKEN_KEY);
+      if (storedToken) {
+        try {
+          const res = await api.get('/auth/me');
+          if (cancelled) return;
+          setUsername(res.data.username);
+          setToken(storedToken);
+        } catch (error) {
+          console.error('Could not restore the admin session', error);
+        }
       }
-      try {
-        const res = await api.get('/auth/me');
-        if (!cancelled) setUsername(res.data.username);
-      } catch {
-        localStorage.removeItem(TOKEN_KEY);
-        if (!cancelled) setToken(null);
-      } finally {
-        if (!cancelled) setIsLoading(false);
-      }
+      if (!cancelled) setIsLoading(false);
     }
 
-    // Only run verify if we have a token or we've just initialized
-    if (token !== null) {
-      verify();
-    }
-    
+    restoreSession();
     return () => {
       cancelled = true;
     };
-  }, [token]);
+  }, []);
 
   const login = async (usernameInput: string, password: string) => {
     const res = await api.post('/auth/login', { username: usernameInput, password });

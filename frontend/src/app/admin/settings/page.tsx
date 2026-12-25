@@ -9,6 +9,7 @@ import { useAuth } from '../AuthContext';
 export default function SettingsPage() {
   const { logout } = useAuth();
   const [username, setUsername] = useState('');
+  const [currentPassword, setCurrentPassword] = useState('');
   const [password, setPassword] = useState('');
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
@@ -19,9 +20,10 @@ export default function SettingsPage() {
     setMessage(null);
 
     try {
-      await api.put('/auth/credentials', { username, password });
+      await api.put('/auth/credentials', { username, currentPassword, password });
       setMessage({ type: 'success', text: 'Credentials updated. Please log in again.' });
       setUsername('');
+      setCurrentPassword('');
       setPassword('');
       
       // Force user to log in again with new credentials
@@ -74,11 +76,24 @@ export default function SettingsPage() {
               </div>
 
               <div className="form-group">
-                <label>New Password</label>
+                <label>Current Password</label>
+                <input
+                  type="password"
+                  value={currentPassword}
+                  onChange={(e) => setCurrentPassword(e.target.value)}
+                  autoComplete="current-password"
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label>New Password (at least 8 characters)</label>
                 <input
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="new-password"
+                  minLength={8}
                   placeholder="••••••••"
                   required
                 />

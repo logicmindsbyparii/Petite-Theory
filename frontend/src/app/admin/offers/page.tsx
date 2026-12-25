@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import api from '../api';
+import { shrinkImage } from '@/lib/shrinkImage';
 import ProtectedRoute from '../ProtectedRoute';
 import Sidebar from '../Sidebar';
 
@@ -141,7 +142,7 @@ export default function OffersPage() {
       if (form.endDate) formData.append('endDate', form.endDate);
       formData.append('isActive', String(form.isActive));
       if (imageFile) {
-        formData.append('image', imageFile);
+        formData.append('image', await shrinkImage(imageFile));
       }
 
       if (editingId) {

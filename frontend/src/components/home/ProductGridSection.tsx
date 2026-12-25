@@ -6,12 +6,14 @@ import { useMemo, useState } from "react";
 import Leaf from "./Leaf";
 import BerryBlob from "./BerryBlob";
 import ProductCard, { Product } from "./ProductCard";
+import { CATALOG_ERROR, CatalogStatus } from "@/lib/useCatalog";
 
 interface ProductGridSectionProps {
   title?: string;
   subtitle?: string;
   showHeading?: boolean;
   products: Product[];
+  status: CatalogStatus;
 }
 
 export default function ProductGridSection({
@@ -19,6 +21,7 @@ export default function ProductGridSection({
   subtitle = "A little sweetness",
   showHeading = true,
   products,
+  status,
 }: ProductGridSectionProps) {
   const categories = useMemo(() => {
     const unique = Array.from(new Set(products.map((p) => p.category || "Cakes")));
@@ -75,7 +78,13 @@ export default function ProductGridSection({
 
       <div className="grid gap-5 md:grid-cols-3">
         {visibleProducts.length === 0 ? (
-           <p className="col-span-full text-center text-[#666666]">Loading our delicious menu...</p>
+           <p className="col-span-full text-center text-[#666666]">
+          {status === "loading"
+            ? "Loading our delicious menu..."
+            : status === "error"
+              ? CATALOG_ERROR
+              : "Our menu is being updated. Please check back soon!"}
+        </p>
         ) : visibleProducts.map((prod, index) => (
           <ProductCard key={prod._id} product={prod} index={index} />
         ))}

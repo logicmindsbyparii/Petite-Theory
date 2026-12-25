@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import api from '../api';
+import { shrinkImage } from '@/lib/shrinkImage';
 import ProtectedRoute from '../ProtectedRoute';
 import Sidebar from '../Sidebar';
 
@@ -145,7 +146,7 @@ export default function HampersPage() {
       formData.append('contents', JSON.stringify(contents));
       formData.append('isAvailable', String(form.isAvailable));
       if (imageFile) {
-        formData.append('image', imageFile);
+        formData.append('image', await shrinkImage(imageFile));
       }
 
       if (editingId) {

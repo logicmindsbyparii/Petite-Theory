@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, ChevronDown, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { API_URL } from "@/lib/api";
 import Leaf from "./Leaf";
 import BerryBlob from "./BerryBlob";
 import EiffelTowerIcon from "./EiffelTowerIcon";
@@ -31,8 +32,7 @@ export default function HeroSection() {
   const [offer, setOffer] = useState<Offer | null>(null);
 
   useEffect(() => {
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
-    fetch(`${apiUrl}/offers/active`)
+    fetch(`${API_URL}/offers/active`)
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data) && data.length > 0) setOffer(data[0]);

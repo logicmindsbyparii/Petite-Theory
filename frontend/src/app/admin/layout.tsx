@@ -3,7 +3,8 @@ import { AuthProvider } from './AuthContext';
 import './admin.css';
 
 export const metadata: Metadata = {
-  title: 'Admin | Petite थियोरी',
+  title: 'Admin',
+  robots: { index: false, follow: false },
 };
 
 export default function AdminLayout({
